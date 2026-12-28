@@ -122,4 +122,3 @@ function creerCalendrier(container, options) {
 
   container.appendChild(grid);
 }
-

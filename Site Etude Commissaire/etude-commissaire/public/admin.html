@@ -96,7 +96,10 @@ nav.tabs button.on { color: #fff; border-bottom-color: #f0b429; }
 
 <form id="login">
   <h2>Connexion</h2>
-  <input id="pwd" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+  <div style="position:relative; margin-bottom:12px;">
+    <input id="pwd" type="password" placeholder="Mot de passe" autocomplete="current-password" required style="width:100%; padding-right:40px;">
+    <button type="button" id="toggle-pwd" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:16px; padding:4px;" title="Afficher/Masquer le mot de passe">👁️</button>
+  </div>
   <div class="err" id="login-err"></div>
   <button class="btn" type="submit">Se connecter</button>
 </form>
@@ -149,6 +152,17 @@ const short = iso => { const d = new Date(iso), n = new Date(); return d.toDateS
 const frDate = s => new Date(s + "T00:00:00Z").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
 
 // ----- Connexion -----
+$("toggle-pwd").addEventListener("click", () => {
+  const pwdInput = $("pwd");
+  if (pwdInput.type === "password") {
+    pwdInput.type = "text";
+    $("toggle-pwd").textContent = "🙈";
+  } else {
+    pwdInput.type = "password";
+    $("toggle-pwd").textContent = "👁️";
+  }
+});
+
 $("login").addEventListener("submit", async e => {
   e.preventDefault(); $("login-err").textContent = "";
   try {
