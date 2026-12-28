@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace du personnel – Étude</title>
+<link rel="shortcut icon" href="Images/Logo_commissaire.png">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f7f7f7; color: #222; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+[hidden] { display: none !important; }
+button { font: inherit; cursor: pointer; }
+header { background: #1a2b49; color: #fff; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+header img { width: 36px; }
+header h1 { font-size: 17px; margin: 0; flex: 1; }
+header button { background: none; border: 1px solid rgba(255,255,255,.5); color: #fff; border-radius: 6px; padding: 5px 10px; font-size: 13px; }
+nav.tabs { background: #142030; display: flex; flex-shrink: 0; }
+nav.tabs button { flex: 1; background: none; border: none; color: #cbd3e1; padding: 11px; font-weight: bold; border-bottom: 3px solid transparent; }
+nav.tabs button.on { color: #fff; border-bottom-color: #f0b429; }
+.pill { background: #d93025; color: #fff; border-radius: 10px; padding: 1px 7px; font-size: 12px; margin-left: 5px; }
+
+/* Connexion */
+#login { margin: auto; background: #fff; padding: 26px; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.15); width: min(92%, 340px); }
+#login h2 { margin: 0 0 14px; color: #1a2b49; }
+#login input { width: 100%; padding: 10px; border: 1px solid #c5ccd8; border-radius: 6px; font-size: 15px; }
+.btn { background: #1a2b49; color: #fff; border: none; border-radius: 6px; padding: 9px 14px; font-weight: bold; }
+.btn.ok { background: #1e7a3c; } .btn.warn { background: #b9770e; } .btn.danger { background: #b3261e; } .btn.ghost { background: #eef1f6; color: #1a2b49; }
+.btn:disabled { opacity: .6; }
+#login .btn { width: 100%; margin-top: 12px; padding: 11px; }
+.err { color: #b3261e; font-size: 14px; margin-top: 8px; min-height: 18px; }
+
+/* Messages */
+#app { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#pane-msgs { flex: 1; min-height: 0; display: flex; }
+#list { width: 340px; background: #fff; border-right: 1px solid #dde2ea; overflow-y: auto; flex-shrink: 0; }
+.conv { padding: 11px 14px; border-bottom: 1px solid #eef0f4; cursor: pointer; }
+.conv:hover, .conv.on { background: #eef1f6; }
+.conv .top { display: flex; justify-content: space-between; gap: 8px; font-weight: bold; font-size: 15px; }
+.conv .top time { font-weight: normal; font-size: 12px; color: #777; white-space: nowrap; }
+.conv .last { font-size: 13px; color: #555; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.conv.unread .top span:first-child::before { content: "● "; color: #d93025; }
+.conv.unread .last { color: #000; font-weight: bold; }
+.chip { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 9px; margin-top: 5px; font-weight: bold; }
+.chip.pending { background: #fff1cc; color: #7a5400; } .chip.confirmed { background: #d9f2e0; color: #14502a; }
+.empty { padding: 30px; text-align: center; color: #888; }
+
+#thread { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#thread-head { background: #fff; padding: 10px 14px; border-bottom: 1px solid #dde2ea; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+#thread-head .back { display: none; background: none; border: none; font-size: 22px; padding: 0 6px; }
+#thread-head b { font-size: 16px; }
+#thread-head a { color: #1a2b49; font-size: 14px; }
+#appts { flex-shrink: 0; max-height: 40%; overflow-y: auto; }
+.appt { margin: 10px 12px 0; background: #fff; border: 1px solid #dde2ea; border-left: 5px solid #f0b429; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+.appt.confirmed { border-left-color: #1e7a3c; }
+.appt.closed { border-left-color: #bbb; opacity: .75; }
+.appt .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.appt select { padding: 6px; border: 1px solid #c5ccd8; border-radius: 6px; font-size: 14px; }
+#chatlog { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.msg { max-width: 75%; padding: 8px 12px; border-radius: 12px; font-size: 14px; line-height: 1.4; white-space: pre-wrap; word-wrap: break-word; }
+.msg small { display: block; font-size: 10px; opacity: .65; margin-top: 3px; }
+.msg.client { align-self: flex-start; background: #fff; border: 1px solid #dde2ea; border-bottom-left-radius: 3px; }
+.msg.staff { align-self: flex-end; background: #1a2b49; color: #fff; border-bottom-right-radius: 3px; }
+.msg.system { align-self: center; max-width: 90%; background: #fff7e0; border: 1px solid #f0d98a; color: #5a4300; font-size: 13px; text-align: center; }
+#reply { display: flex; gap: 8px; padding: 10px; background: #fff; border-top: 1px solid #dde2ea; flex-shrink: 0; }
+#reply textarea { flex: 1; resize: none; padding: 9px; border: 1px solid #c5ccd8; border-radius: 6px; font: inherit; font-size: 14px; }
+#none { margin: auto; color: #888; }
+
+/* Agenda */
+#pane-agenda { flex: 1; overflow-y: auto; padding: 14px; }
+.day { background: #fff; border: 1px solid #dde2ea; border-radius: 10px; margin: 0 auto 10px; max-width: 760px; }
+.day-head { display: flex; align-items: center; gap: 10px; padding: 11px 14px; flex-wrap: wrap; }
+.day-head .name { font-weight: bold; text-transform: capitalize; min-width: 190px; }
+.bar { flex: 1; min-width: 100px; height: 10px; background: #e3e7ee; border-radius: 5px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: #1e7a3c; } .bar i.full { background: #b3261e; }
+.day.closed { background: #f1f1f1; } .day.closed .name { color: #888; }
+.day ul { margin: 0; padding: 0 14px 12px 34px; font-size: 14px; } .day li { margin: 4px 0; }
+.day li a { color: #1a2b49; }
+
+@media (max-width: 760px) {
+  #list { width: 100%; border: none; }
+  #thread { display: none; }
+  #pane-msgs.thread-open #list { display: none; }
+  #pane-msgs.thread-open #thread { display: flex; }
+  #thread-head .back { display: block; }
+  .msg { max-width: 88%; }
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="Images/Logo_commissaire.png" alt="">
+  <h1>Espace du personnel de l'Étude</h1>
+  <button id="logout" hidden>Déconnexion</button>
+</header>
+
+<form id="login">
+  <h2>Connexion</h2>
+  <input id="pwd" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+  <div class="err" id="login-err"></div>
+  <button class="btn" type="submit">Se connecter</button>
+</form>
+
+<div id="app" hidden>
+  <nav class="tabs">
+    <button id="tab-msgs" class="on">Messages<span class="pill" id="unread-pill" hidden></span></button>
+    <button id="tab-agenda">Agenda &amp; jours</button>
+  </nav>
+
+  <div id="pane-msgs">
+    <div id="list"></div>
+    <div id="thread">
+      <div id="none">Sélectionnez une conversation</div>
+      <div id="thread-box" hidden style="display:none;flex-direction:column;flex:1;min-height:0">
+        <div id="thread-head"><button class="back" id="back">←</button><b id="t-name"></b><a id="t-phone"></a></div>
+        <div id="appts"></div>
+        <div id="chatlog"></div>
+        <form id="reply"><textarea id="reply-text" rows="2" maxlength="1000" placeholder="Votre réponse au visiteur…"></textarea><button class="btn" type="submit">Envoyer</button></form>
+      </div>
+    </div>
+  </div>
+
+  <div id="pane-agenda" hidden></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let token = sessionStorage.getItem("admin_token"), current = null, lastSig = "", lastUnread = 0, timer = null;
+
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e[k] = v;
+  }
+  kids.flat().forEach(c => e.append(c));
+  return e;
+}
+async function api(path, body) {
+  const opts = { headers: { Authorization: "Bearer " + token } };
+  if (body !== undefined) { opts.method = "POST"; opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+  const r = await fetch(path, opts);
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && path !== "/api/admin/login") { logout(); throw new Error("Session expirée"); }
+  if (!r.ok) throw new Error(d.error || "Erreur");
+  return d;
+}
+const hour = iso => new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+const short = iso => { const d = new Date(iso), n = new Date(); return d.toDateString() === n.toDateString() ? hour(iso) : d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }); };
+const frDate = s => new Date(s + "T00:00:00Z").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+
+// ----- Connexion -----
+$("login").addEventListener("submit", async e => {
+  e.preventDefault(); $("login-err").textContent = "";
+  try {
+    const r = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("pwd").value }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    token = d.token; sessionStorage.setItem("admin_token", token); start();
+  } catch (ex) { $("login-err").textContent = ex.message; }
+});
+function logout() { token = null; sessionStorage.removeItem("admin_token"); clearInterval(timer); $("app").hidden = true; $("logout").hidden = true; $("login").hidden = false; $("pwd").value = ""; }
+$("logout").addEventListener("click", logout);
+function start() {
+  $("login").hidden = true; $("app").hidden = false; $("logout").hidden = false;
+  loadList(); clearInterval(timer);
+  timer = setInterval(() => { loadList(); if (current) openConv(current, true); if (!$("pane-agenda").hidden) loadAgenda(); }, 4000);
+}
+
+// ----- Onglets -----
+function tab(name) {
+  $("tab-msgs").classList.toggle("on", name === "msgs"); $("tab-agenda").classList.toggle("on", name === "agenda");
+  $("pane-msgs").hidden = name !== "msgs"; $("pane-agenda").hidden = name !== "agenda";
+  if (name === "agenda") loadAgenda();
+}
+$("tab-msgs").onclick = () => tab("msgs"); $("tab-agenda").onclick = () => tab("agenda");
+
+// ----- Son de notification -----
+function beep() {
+  try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination); o.frequency.value = 880; g.gain.value = .15; o.start(); o.stop(c.currentTime + .25); } catch (e) {}
+}
+
+// ----- Liste des conversations -----
+async function loadList() {
+  let d; try { d = await api("/api/admin/conversations"); } catch { return; }
+  if (d.unreadTotal > lastUnread) beep();
+  lastUnread = d.unreadTotal;
+  $("unread-pill").hidden = !d.unreadTotal; $("unread-pill").textContent = d.unreadTotal;
+  document.title = (d.unreadTotal ? `(${d.unreadTotal}) ` : "") + "Espace du personnel – Étude";
+  const list = $("list"); list.innerHTML = "";
+  if (!d.conversations.length) { list.append(el("div", { class: "empty", textContent: "Aucun message pour le moment." })); return; }
+  d.conversations.forEach(c => {
+    const row = el("div", { class: "conv" + (c.unread ? " unread" : "") + (c.id === current ? " on" : ""), onclick: () => { current = c.id; lastSig = ""; openConv(c.id); loadList(); } },
+      el("div", { class: "top" }, el("span", { textContent: c.name }), el("time", { textContent: short(c.lastAt) })),
+      el("div", { class: "last", textContent: (c.lastFrom === "staff" ? "Vous : " : "") + c.lastText }));
+    if (c.appt) row.append(el("span", { class: "chip " + c.appt.status, textContent: c.appt.status === "confirmed" ? `RDV ${c.appt.date.slice(8)}/${c.appt.date.slice(5, 7)} à ${c.appt.time.replace(":", "h")}` : `RDV à valider · ${c.appt.date.slice(8)}/${c.appt.date.slice(5, 7)}` }));
+    list.append(row);
+  });
+}
+
+// ----- Conversation -----
+async function openConv(id, silent) {
+  let d; try { d = await api("/api/admin/conversations/" + id); } catch { return; }
+  if (id !== current) return;
+  $("none").hidden = true; const box = $("thread-box"); box.hidden = false; box.style.display = "flex";
+  $("pane-msgs").classList.add("thread-open");
+  $("t-name").textContent = d.name; $("t-phone").textContent = "📞 " + d.phone; $("t-phone").href = "tel:" + d.phone;
+  const sig = JSON.stringify([d.messages.length, d.appointments.map(a => [a.id, a.status, a.date, a.time])]);
+  if (sig === lastSig) return; lastSig = sig;
+
+  const log = $("chatlog"), nearBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 80 || !silent;
+  log.innerHTML = "";
+  d.messages.forEach(m => log.append(el("div", { class: "msg " + m.from }, m.text, m.from !== "system" ? el("small", { textContent: hour(m.at) }) : "")));
+  if (nearBottom) log.scrollTop = log.scrollHeight;
+
+  const box2 = $("appts"); box2.innerHTML = "";
+  d.appointments.forEach(a => {
+    const live = a.status === "pending" || a.status === "confirmed";
+    const label = { pending: "À valider", confirmed: "Confirmé", refused: "Refusé", cancelled: "Annulé par le visiteur" }[a.status];
+    const card = el("div", { class: "appt " + (live ? a.status : "closed") },
+      el("div", {}, el("b", { textContent: "📅 " + frDate(a.date) }), ` — ${label}` + (a.time ? ` à ${a.time.replace(":", "h")}` : ""), a.motif ? el("div", { textContent: "Motif : " + a.motif }) : ""));
+    if (live) {
+      const row = el("div", { class: "row" });
+      if (a.status === "pending") {
+        const t = el("select", {});
+        const toMin = s => +s.slice(0, 2) * 60 + +s.slice(3), pad = n => String(n).padStart(2, "0");
+        for (let m = toMin(d.window.start); m <= toMin(d.window.end); m += 5) { const v = `${pad(Math.floor(m / 60))}:${pad(m % 60)}`; t.append(el("option", { value: v, textContent: v.replace(":", "h") })); }
+        row.append(el("span", { textContent: "Heure :" }), t,
+          el("button", { class: "btn ok", textContent: "✔ Confirmer (OK du commissaire)", onclick: () => act(a.id, "confirm", t.value) }));
+      }
+      row.append(el("button", { class: "btn warn", textContent: "Reporter au jour suivant", onclick: () => confirm("Reporter ce rendez-vous au prochain jour disponible ?") && act(a.id, "postpone") }),
+        el("button", { class: "btn danger", textContent: "Refuser / annuler", onclick: () => confirm("Refuser ce rendez-vous ?") && act(a.id, "refuse") }));
+      card.append(row);
+    }
+    box2.append(card);
+  });
+}
+async function act(id, action, time) {
+  try { await api("/api/admin/appointments/" + id, { action, time }); lastSig = ""; openConv(current); loadList(); } catch (ex) { alert(ex.message); }
+}
+$("reply").addEventListener("submit", async e => {
+  e.preventDefault();
+  const ta = $("reply-text"), text = ta.value.trim(); if (!text || !current) return;
+  try { await api(`/api/admin/conversations/${current}/messages`, { text }); ta.value = ""; lastSig = ""; await openConv(current); loadList(); } catch (ex) { alert(ex.message); }
+});
+$("reply-text").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && innerWidth > 760) { e.preventDefault(); $("reply").requestSubmit(); } });
+$("back").onclick = () => { $("pane-msgs").classList.remove("thread-open"); current = null; $("thread-box").style.display = "none"; $("none").hidden = false; loadList(); };
+
+// ----- Agenda -----
+const opened = new Set();
+async function loadAgenda() {
+  let d; try { d = await api("/api/admin/agenda"); } catch { return; }
+  const pane = $("pane-agenda"); const keep = pane.scrollTop; pane.innerHTML = "";
+  pane.append(el("p", { style: "text-align:center;color:#555;font-size:14px;margin-top:0", textContent: `Arrivée entre ${d.window.start.replace(":", "h")} et ${d.window.end.replace(":", "h")} · ${d.days[0].capacity} personnes maximum par jour · les jours complets reportent automatiquement les nouveaux visiteurs au jour suivant.` }));
+  d.days.forEach(day => {
+    const wrap = el("div", { class: "day" + (day.closed ? " closed" : "") });
+    const head = el("div", { class: "day-head" }, el("span", { class: "name", textContent: day.label }));
+    if (day.weekend && !day.manualClosed) head.append(el("span", { textContent: "Jour non ouvré", style: "color:#888;flex:1" }));
+    else {
+      if (day.closed) head.append(el("span", { textContent: "Commissaire indisponible", style: "color:#b3261e;flex:1;font-size:14px" }));
+      else head.append(el("div", { class: "bar" }, el("i", { class: day.count >= day.capacity ? "full" : "", style: `width:${Math.min(100, day.count / day.capacity * 100)}%` })));
+      head.append(el("span", { textContent: `${day.count}/${day.capacity}`, style: "font-weight:bold" }));
+      head.append(el("button", { class: "btn " + (day.closed ? "ghost" : "warn"), textContent: day.closed ? "Rouvrir ce jour" : "Marquer indisponible", onclick: async () => {
+        if (!day.closed && day.count && !confirm(`${day.count} personne(s) inscrite(s) ce jour seront reportées au jour suivant et prévenues dans le chat. Continuer ?`)) return;
+        if (!day.closed && !day.count && !confirm("Marquer ce jour comme indisponible ?")) return;
+        try { const r = await api("/api/admin/days", { date: day.date, closed: !day.closed }); if (r.stuck) alert(`${r.stuck} personne(s) n'ont pas pu être reportées (aucun jour disponible).`); loadAgenda(); } catch (ex) { alert(ex.message); } } }));
+    }
+    wrap.append(head);
+    if (day.appointments.length) {
+      const ul = el("ul"); ul.hidden = !opened.has(day.date);
+      day.appointments.forEach(a => ul.append(el("li", {}, el("b", { textContent: a.time ? a.time.replace(":", "h") : "—" }), ` ${a.name} · `, el("a", { href: "tel:" + a.phone, textContent: a.phone }),
+        a.status === "pending" ? " (à valider)" : "", a.motif ? " · " + a.motif : "", " · ", el("a", { href: "#", textContent: "ouvrir", onclick: ev => { ev.preventDefault(); tab("msgs"); current = a.convId; lastSig = ""; openConv(a.convId); loadList(); } }))));
+      head.style.cursor = "pointer"; head.addEventListener("click", ev => { if (ev.target.tagName === "BUTTON") return; opened.has(day.date) ? opened.delete(day.date) : opened.add(day.date); ul.hidden = !ul.hidden; });
+      wrap.append(ul);
+    }
+    pane.append(wrap);
+  });
+  pane.scrollTop = keep;
+}
+
+if (token) start();
+</script>
+</body>
+</html>

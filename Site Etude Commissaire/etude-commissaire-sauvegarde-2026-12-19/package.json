@@ -1,0 +1,9 @@
+{
+  "name": "etude-commissaire-de-justice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site de l'Étude de Maître ATTIE Gbassé Marc – chat en direct et prise de rendez-vous",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

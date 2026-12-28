@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Étude de Commissaire de Justice</title>
+    <link rel="shortcut icon" href="Images/Logo_commissaire.png" type="image/x-icon">
+    <link rel="stylesheet" href="ETUDE.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <img src="Images/Logo_commissaire.png" alt="Logo Étude" id="logo">
+            <div class="header-text">
+                <h1>Étude de MAITRE ATTIE GBASSE MARC</h1>
+                <p>Commissaire de justice</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#roles" class="nav-btn">Rôles</a>
+        <a href="#services" class="nav-btn">Services</a>
+        <a href="#bio" class="nav-btn">Biographie</a>
+        <a href="#contact" class="nav-btn">Contact</a>
+    </nav>
+    
+    <!-- RÔLES -->
+    <div class="container" id="roles">
+        <h2>Rôles du Commissaire de Justice</h2>
+        <p>
+            Le Commissaire de Justice (anciennement Huissier de Justice et Commissaire-Priseur)
+            est un officier public et ministériel chargé d'exécuter les décisions de justice,
+            de dresser des actes authentiques et de garantir la sécurité juridique :
+        </p>
+        <ul>
+            <li>Signification des actes de procédure</li>
+            <li>Exécution forcée des décisions judiciaires</li>
+            <li>Constats et preuve juridique</li>
+            <li>Organisation et réalisation des ventes aux enchères</li>
+        </ul>
+        <a href="Loi sur les commissaire de justice.html">En savoir plus</a>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="container" id="services">
+        <h2>Nos Services</h2>
+        <div class="services">
+            <div class="card">
+                <h3>Significations d'actes</h3>
+                <p>Assignations, sommations, mises en demeure, notifications officielles.</p>
+            </div>
+            <div class="card">
+                <h3>Constats</h3>
+                <p>Constats d'état des lieux, incidents, internet, travaux, SMS/WhatsApp.</p>
+            </div>
+            <div class="card">
+                <h3>Exécution judiciaire</h3>
+                <p>Expulsions, saisies, recouvrements judiciaires et amiables.</p>
+            </div>
+            <div class="card">
+                <h3>Conseils juridiques et assistance judiciaire</h3>
+                <p>Accompagnement pour vos droits, obligations et procédures.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biliographie -->
+    <div class="container" id="bio">
+        <h2>Biographie</h2>
+        <p>
+            Maître ATTIE Gbassé Marc, commissaire de justice titulaire de la 48ème près de la cour d'appel . . .
+        </p>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="container" id="contact">
+        <h2>Contact & Localisation</h2>
+        <div class="services">
+            <div class="card">
+                <h3>Contact</h3>
+                <p>
+                    Pour toute assistance et prise de rendez-vous, utilisez le chat en ligne (bouton 💬) ou contactez notre Étude :<br>
+                    <strong>Téléphone :</strong> +225 XX XX XX XX<br>
+                    <strong>Email :</strong> etude-commissaire@gmail.com
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Localisation</h3>
+                <p>
+                    Etude sise à yopougon toits rouges, en face de l'escadron 2/1 de la gendarmerie
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- WIDGET D’ASSISTANCE (chat en direct + rendez-vous) -->
+    <div id="chat-widget">
+        <div id="chat-panel" hidden>
+            <div id="chat-header">
+                <span>Assistance en ligne</span>
+                <button type="button" id="chat-close" aria-label="Fermer">×</button>
+            </div>
+
+            <!-- 1. Présentation -->
+            <form id="view-intro" class="view" autocomplete="on">
+                <p>Bonjour 👋<br>Discutez directement avec le personnel de l'Étude et prenez rendez-vous.</p>
+                <label for="in-name">Votre nom</label>
+                <input id="in-name" name="name" type="text" maxlength="60" autocomplete="name" required>
+                <label for="in-phone">Votre numéro de téléphone</label>
+                <input id="in-phone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="Ex : 07 00 00 00 00" required>
+                <p class="form-error" id="intro-error" role="alert"></p>
+                <button type="submit" class="btn-primary">Démarrer la discussion</button>
+            </form>
+
+            <!-- 2. Discussion -->
+            <div id="view-chat" class="view" hidden>
+                <div id="appt-banner" hidden></div>
+                <div id="msgs" aria-live="polite"></div>
+                <button type="button" id="btn-rdv" class="btn-rdv">📅 Prendre rendez-vous</button>
+                <form id="chat-form">
+                    <textarea id="userMessage" rows="2" maxlength="1000" placeholder="Écrivez votre préoccupation ici..."></textarea>
+                    <button type="submit" class="btn-primary" id="sendChat">Envoyer</button>
+                </form>
+            </div>
+
+            <!-- 3. Rendez-vous -->
+            <div id="view-rdv" class="view" hidden>
+                <button type="button" id="rdv-back" class="link-btn">← Retour à la discussion</button>
+                <h3>Choisissez un jour</h3>
+                <p class="hint" id="rdv-hint"></p>
+                <div class="cal-head"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+                <div id="cal" class="cal"></div>
+                <div class="legend">
+                    <span><i class="dot open"></i>Disponible</span>
+                    <span><i class="dot full"></i>Complet</span>
+                    <span><i class="dot closed"></i>Indisponible</span>
+                </div>
+                <div id="rdv-info" class="rdv-info" hidden></div>
+                <label for="rdv-motif" id="rdv-motif-label" hidden>Motif (facultatif)</label>
+                <input id="rdv-motif" type="text" maxlength="200" placeholder="Ex : constat, signification…" hidden>
+                <p class="form-error" id="rdv-error" role="alert"></p>
+                <button type="button" id="rdv-submit" class="btn-primary" hidden>Envoyer ma demande</button>
+            </div>
+        </div>
+        <button type="button" id="chat-button" aria-label="Ouvrir l'assistance en ligne">💬<span id="chat-badge" hidden></span></button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2025 A L' Étude MAÎTRE ATTIE GBASSE MARC — Tous droits réservés
+    </footer>
+
+    <!-- SCRIPT -->
+    <script src="ETUDE.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loi portant statut des commissaire de justice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Story+Script&display=swap" rel="stylesheet">
+
+</head>
+<style>
+/* ------------------ Reset & Global ------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    background-color: #f7f7f7;
+    color: #333;
+}
+
+/* ------------------ Header ------------------ */
+header {
+    background-color: #1a2b49;
+    color: #fff;
+    padding: 20px;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#logo {
+    width: 80px; /* unité relative pour s'adapter à tous les écrans */
+    height: auto;
+}
+
+.header-text h1 {
+    font-size: 1.5rem;
+}
+
+.header-text p {
+    margin: 5px 0 0;
+    font-size: 0.875rem;
+    opacity: 0.9;
+}
+
+div.nav {
+    background-color: #142030;
+    padding: 10px;
+    text-align: center;
+    color: #fff;
+}
+
+/* ------------------ Titres ------------------ */
+h1 {
+    font-size: 2rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+h2.section {
+    font-size: 1.5rem;
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+h3.article {
+    font-size: 1.25rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    text-decoration: underline;
+}
+
+/* ------------------ Articles ------------------ */
+article {
+    background: #fff;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+article p {
+    margin: 0.5rem 0;
+    line-height: 1.5;
+    font-size: 1rem;
+}
+
+/* ------------------ Footer ------------------ */
+footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: #1a2b49;
+    color: #fff;
+    margin-top: 2rem;
+    font-size: 0.875rem;
+}
+
+/* ------------------ Responsive Grid pour la page ------------------ */
+main {
+    display: grid;
+    grid-template-columns: 1fr; /* une seule colonne par défaut */
+    gap: 1rem;
+}
+
+/* Pour les tablettes et écrans moyens */
+@media (min-width: 768px) {
+    body {
+        padding: 0 2rem;
+    }
+    
+    main {
+        grid-template-columns: 1fr 1fr; /* 2 colonnes pour articles */
+        gap: 1.5rem;
+    }
+
+    h1 {
+        font-size: 2.25rem;
+    }
+
+    h2.section {
+        font-size: 1.75rem;
+    }
+
+    h3.article {
+        font-size: 1.5rem;
+    }
+}
+
+/* Pour les grands écrans */
+@media (min-width: 1200px) {
+    body {
+        padding: 0 3rem;
+    }
+
+    main {
+        grid-template-columns: 1fr 1fr 1fr; /* 3 colonnes pour les articles */
+        gap: 2rem;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2.section {
+        font-size: 2rem;
+    }
+
+    h3.article {
+        font-size: 1.75rem;
+    }
+}
+
+#backToTop {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #1a2b49;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+    display: none; /* caché au départ */
+    z-index: 1000;
+}
+
+#backToTop:hover {
+    background-color: #243b6b;
+}
+/* Font */
+
+.font {
+  font-family: "Story Script", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+</style>
+
+<body>
+    <header>
+        <div class="header-content">
+            <img src="Images/Logo_commissaire.png" alt="Logo Étude" id="logo">
+            <div class="header-text">
+                <h1 id="tête">Loi portant statut des commissaires de justice</h1>
+                <p>Union-Discipline-Travaille</p>
+            </div>
+        </div>
+    </header>
+    <div class="nav">
+        <h3>
+            LOI n°2018-974 DU 27 DECEMBRE 2018 PORTANT STATUT DES COMMISSAIRES DE JUSTICE
+        </h3>
+
+        <h4>
+            L'ASSAMBLEE NATIONAL a adopté, LE PRESIDENT DE LA REPUBLIQUE promulge la loi dont la teneur suit : 
+        </h4>
+    </div>
+
+    <div>
+        <h1 class="font">CHAPITRE I - ATTRIBUTION, COMPETENCES ET ORGANISATION</h1>
+        <h2 class="section">Section I - Attributions et compétences</h2>
+        <div>
+            <!-- article 1 -->
+            <article>
+                <h3 class="article">Article 1</h3>
+                <p>
+                    Le Commissaire de justice est l'officier ministériel et public qui a seul qualité, dans les conditions fixées par les lois et règlements en vigeur, pour : <br>
+                        1° dresser et signifier les actes de procédure; <br>
+                        2° faire toute signification prescrite par la réglementation; <br>
+                        3° exécuter les décisions de justice ainsi que les actes ou titres en forme exécutoire; <br>
+                        4° dresser et mette à exécution les protêts en cas de non-paiement d'un effet; <br>
+                        5° procéder au recouvrement forcé des créances; <br>
+                        6° dresser les procès verbaux de constat toutes les fois que la loi l'exige; <br>
+                        7° assurer le service des audiences près les cours et tribunaux; <br>
+                        8° faire l'inventaire, l'estimation, la prisée, la vente aux enchères publiques, judiciaire 
+                        ou volontaire de tout bien meuble corporel où incorporel de toute nature,<br>
+                        notamment les fonds de commerce, les valeurs mobilières, les marchandises, le <br>
+                        mobilier, l'outillage, l'équipement, les aéronefs, les bateaux et navires et tout autre <br>
+                        meuble fixé à un immeuble, susceptible toutefois d'être détaché sans dommages ni <br>
+                        pour sa structure propre ni pour celle de son support de fixation immobilier; <br>
+
+                        9° faire l'inventaire, l'estimation et, le cas échéant, la prisée en matière de succession; <br>
+                        10° procéder à la vente aux enchères publiques des biens de lEtat et des collectivités 
+                        territoriales, du secteu parapublic, des établissements publics, des sociétés à <br>
+                        participation publique ainsi que les biens des organisations non gouvernementales, <br>
+                        des représentations diplomatiques, des organismes internationaux et les biens de <br>
+                        toute nature saisis par les administrations douanière et fiscale.
+                </p>
+            
+                <p>Les actes qu'il dresse en application de l'alinéa 1 font foi jusqu'à inscription du faux.</p>
+            </article>
+
+            <!-- article 2 -->
+            <article>
+                <h3 class="article">Article 2</h3>
+                <p>
+                    Le commissaire de justice peut en outre : <br>
+                        1° procéder au recouvrement amiable de toutes créances; <br>
+                        2° effectuer, lorsqu'il est commis par justice ou à la requête de particuliers, des <br>
+                        constatations purement matérielles; exclusives de tout avis sur les conséquences <br>
+                        de fait ou de droit qui peuvent en résulter; sauf en matière pénale où elles ont <br>
+                        valeur de simples renseignements, ces constatations font foi jusqu'à preuve <br>
+                        contraire;
+
+                        3° être commis en qualité de technicien pour éclairer le juge sur une question de fait; <br>
+                        4° être requis par le procureur général pour exercer les fonctions de greffier ad hoc; <br>
+                        5° dresser procès-verbal des assemblées statutaires de toutes sociétés de droit 
+                        public et privé ainsi que de celles des agences; <br>
+                        6° procéder au vente volontaire des biens mobiliers; <br>
+                        7° exercer à titre accéssoire certaine activité ou fonctions; la liste de ces activités; <br>
+                        et fonctions ainsi que les conditions dans lesquelles les intéressés sont autorisés <br>
+                        à les exercer est, sous réserve des lois spéciales, fixée par décret.
+                </p>
+
+                <p>
+                    Dans les matières prévues au présent article, les emoulements de commissaire de justice <br>
+                    sont fixés d'accord partie avec le particulier qui requiert ses sevices.
+                </p>
+            </article> 
+            <!-- Aticle 3 -->
+            <article>
+                <h3 class="article">Article 3</h3>
+                <p>
+                    Sauf dispositions contraires, le commissaire de justice ne peut se liver à aucun commerce en son nom, pour le compte d'autrui ou sous le nom d'autrui.
+                </p>
+            </article>    
+            <!-- article 4 -->
+            <article> 
+                <h3 class="article">Article 4</h3>
+                <p>
+                    Lorsque le commissaire de justice est requis pour instrumenter hors de la juridiction au 
+                    siège de laquelle il est nommé, la partie de réquerante supporte ses frais de déplacement et <br>
+                    de séjour. Ces frais ne peuvent entrer en compte dans le calcul des dépens.
+                </p>
+
+                <p>
+                    Il doit en outre être fait mention de la réquisition expresse des parties sur les originaux et copies des actes dressés dans ces conditions.
+                </p>
+            </article> 
+            <!-- article 5 -->
+            <article>
+                <h3 class="article">Article 5</h3>
+                <p>
+                    Tout acte accompli par le commissaire de justice en dehors de ses attributions est frappé de nullité absolue.
+                </p>
+                <br>
+
+                <p>
+                    Toute autre nullité est relative sauf si la loi en dispose autrement.
+                </p>
+                <br>
+
+                <p>
+                    Le commissaire de justice qui fait des actes entachés de nullité peut être condamné aux frais de l'acte annulé et éventuellement à des dommages-intérêts envers la partie à laquelle il est porté préjudice.
+                </p>
+                <br>
+
+                <p>
+                    La juridiction qui déclare la nullité a compétence pour pononcer ces condamnations.
+                </p>
+            </article>
+            <!-- article 6 -->
+            <article> 
+                <h3 class="article">Article 6</h3>
+                <p>
+                    Le commissaire de justice peut se faire assister de clers assermentés.
+                </p>
+
+                <p>
+                    Le clerc assermentés justifiant de deux années au moins de cléricature, et remplissant les <br>
+                    conditions 1° à 8° de l'article 11 de la présente loi, peut suppléer le commissaire <br>
+                    de justice dans tous les actes de son ministère, notamment en cas de congé régulier, <br>
+                    d'absence temporaire ou d'empêchement momentané.
+                </p>
+
+                <p>
+                    Il peut, avec l'assentiment du titulaire de la charge à laquelle il est attaché, et sous sa <br>
+                    responsabilité, suppléer les autres commissaires de justice. <br>
+                    Les autres clercs assermentés peuvent suppléer le commissaie de justice dans la <br>
+                    signification ou la notification des actes. 
+                </p>
+            </article>
+            <!-- Aticle 7 -->
+            <article> 
+                <h3 class="article">Article 7</h3>
+                <p>
+                    Le clerc assermenté est compétent pour instrumenter dans le ressort de la cour d'appel <br>
+                    de la juridiction à laquelle il appartient.
+                </p>
+
+                <p>
+                    Les actes qu'il dresse application de l'article 1 <strong>de la présente loi</strong> font foi jusqu'à <br>
+                    inscription de faux.
+                </p>
+
+                <p>
+                    Le commissaire de justice titulaire de charge est responsable des nullités, restitutions, <br>
+                    dépens, dommages-intérêts encourus du fait des clercs assermentés attachés à sa <br>
+                    charge.
+                </p>
+            </article>    
+
+                <!-- article 8 -->
+            <article>     
+                <h3 class="article">Article 8</h3>
+                <p>
+                    Les formes applicables aux actes de procédure dressé par le commissaire de justice et <br>
+                    les clercs assermentés sont fixées par décret.
+                </p>
+            </article>
+
+            <!-- Section II Organisation -->
+            <h2 class="section">Section II - Organisation</h2>
+
+            <!-- article 9 -->
+            <article> 
+                <h3 class="article">Article 9</h3>
+                <p>
+                    Au siège de chaque juridiction il peut être créé par décret sur proposition du Ministre de <br>
+                    la justice, une ou plusieurs charges de commissaire de justice.
+                </p>
+            </article>
+            <!-- article 10 -->
+            <article>
+                <h3 class="article">Article 10</h3>
+                <p>
+                    Le commissaire de justice relève de la juridiction dans le ressort territoial de laquelle il <br>
+                    est établi.
+                </p>
+
+                <p>
+                    Toutefois il exerce ses activités sur toute l'étendue du territoire national. Il est astreint <br>
+                    à resider au siège de la juridiction de rattachement.
+                </p>
+            </article>
+
+            <!-- CHAPITRE II -->
+            <h1>CHAPITRE II - NOMINATION ET CESSATION DE FONCTION</h1>
+            <h2 class="section">Section I - Nomination</h2>
+            <!-- article 11 -->
+            <article>
+                <h3 class="article">Article 11</h3>
+                <p>
+                    Le commissaire de justice titulaire de charge est nommé par le Ministre de la justice <br>
+                    dans les conditions fixées par décret.
+                </p>
+
+                <p>
+                    Nul ne peut être nommé commissaire de justice s'il ne rempli les conditions suivantes : <br>
+                        1° être de nationalité ivoirienne; <br>
+                        2° être agé de vingt et un ans révolus; <br>
+                        3° jouir de ses droits civils et civiques; <br>
+                        4° n'avoir pas fait l'objet de condamnation pour des faits portant atteinte à l'honneur, <br>
+                        à la probité ou aux bonnes moeurs;
+                        5°n'avoir pas été déclaré en état de faillite personnelle ou mis en état de liquidation <br>
+                        des biens ou d'interdiction d'exercice d'une profession règlementée; <br>
+                        6° ne pas être ancien officier ministériel ou ancien officier public destitué ou <br>
+                        fonctionnaire révoqué par mesure disciplinaire pour faits contraires à la probité et 
+                        aux bonnes moeurs ou avocat rayé du barreau; 
+                        7° être titulaire de la maîtrise ou du master en droit; <br>
+                        8° avoir passé avec succès un concours et un stage dont les modalités sont fixées <br>
+                        par décret.
+                </p>
+            </article>
+            <!-- article 12 -->
+            <article>
+                <h3 class="article">Article 12</h3>
+                <p>
+                    Sont dispensés du concours et du stage, les clercs assermentés ayant exercé de <br>
+                    manière continue pendant dix ans au moins dans une étude de commissaire de justice 
+                    et titulaires de la maîtrise en droit ou du master en droit.
+                </p>
+
+                <p>
+                    Sont également dispensés de l'examen professionnel et du stage les personnes <br>
+                    suivantes, sous les conditions indiquées au 7° de l'article précédent : <br>
+                    1° les anciens magistrats; <br>
+                    2° les anciens commissaires-priseurs et huissier de justice titulaires de charges.
+                </p>
+            </article>
+            <!-- article 13 -->
+            <article>
+                <h3 class="article">Article 13</h3>
+                <p>
+                    Avant d'entrer en fonction, le commissaire de justice titulaire de charge prête devant la <br>
+                    cors d'appel de la juridiction où il est nommé, le serment dont la teneur suit : <br>
+                    <em>
+                        «Je jure de me conformer avec honneur, exactitude et probité aux lois et règlements <br>
+                        régissant les fonctions de commissaire de justice et me comporter en tout, les devoirs qu'ils m'imposent».
+                    </em>
+                </p>
+
+                <p>
+                    Avant d'entrer en fonction le clerc prête devant de la juridiction qui l'agréé le serment <br>
+                    dont la teneur suit : <br>
+                    <em>
+                        «Je jure de me conformer avec honneur, exactitude et probité aux lois et règlements 
+                        régissant les fonctions de commissaire de justice et me comporter en tout, comme un <br>
+                        loyal clerc assermenté».
+                    </em>
+                </p>
+            </article>
+
+            <h2 class="section">Section III - Cessation de fonction</h2>
+            <!-- article 14 -->
+            <article> 
+                <h3 class="article">Article 14</h3>
+                <p>
+                    La cessation des fonctions de commissaire de justice résulte : <br>
+                    1° de la démission; <br>
+                    2° du décès; <br>
+                    3° de la destitution.
+                </p>
+            </article>
+            <!-- article 15 -->
+            <article>
+                <h3 class="article">Article 15</h3>
+                <p>
+                    Le commissaire de justice titulaire de charge qui se trouve dans l'impossibilité de <br>
+                    continuer normalement l'exercice de ses fonctions par suite notamment de l'âge, de la <br>
+                    maladie, de blessures ou infirmité, est déclaré démissionnaire dans les conditions <br>
+                    prévues par décret.
+                </p>
+            </article>
+
+            <!-- article 16 -->
+            <article> 
+                <h3 class="article">Article 16</h3>
+                <p>
+                    Le commissaire de justice titulaire de charge n'a pas le droit de présenter de <br>
+                    successeur.
+                </p>
+            </article>
+            <!-- article 17 -->
+            <article> 
+                <h3 class="article">Article 17</h3>
+                <p>
+                    Tout acte portant cession d'un office ou de la clientèle entraîne la destitution du <br>
+                    commissaire de justice.
+                </p>
+            </article>
+            <!-- article 18 -->
+            <article>
+                <h3 class="article">Article 18</h3>
+                <p>
+                    Le titre de commissaire de justice honoraire peut être attribué à l'ancien commissaire de <br>
+                    justice qui a exercé ses fonctions pendant au moins vingt ans.
+                </p>
+            </article>
+
+            <!-- CHAPITRE III -->
+             <h1 class="section"> CHAPITRE III - DROITS ET OBLIGATIONS</h1>
+
+            <!-- article 19 -->
+            <article> 
+                <h3 class="article">Article 19</h3>
+                <p>
+                    Le commissaire de justice est tenu d'exercer son ministère toutes les fois qu'il en est <br>
+                    requis pa la justice ou par les parties, sous réserve des exceptions prévues par la loi et <br>
+                    les prohibitions pour cause de parenté.
+                </p>
+            </article>
+            <!-- article 20-->
+            <article> 
+                <h3 class="article">Article 20</h3>
+                <p>
+                    Il est interdit à tout commissaire de justice de réclamer une somme supérieur au traif <br>
+                    en vigeur, sous peine de restitution et dommages-intérêts s'il y a lieu, sans préjudice de <br>
+                    poursuites pénales et disciplinaires.
+                </p>
+            </article>
+            <!-- article 21-->
+            <article>
+                <h3 class="article">Article 21</h3>
+                <p>
+                    Le commissaire de justice ne peut, à peine de nullité, instrumenter à l'égard de son <br>
+                    conjoint, de ses parents et alliés, en ligne directe et en ligne collatérale jusqu'au <br>
+                    quatrième degré.
+                </p>
+                <p>
+                    Le commissaire de justice qui organise ou réalise des ventes de meubles aux enchères 
+                    publiques ne peut, directement ou indirectement, acheter pour son propre compte les 
+                    biens proposés lors de ces ventes.
+                </p>
+                <p>
+                    Lorsque le commissaire de justice est associé d'une société civile professionnelle <br>
+                    comme prévue à l'article 40, l'interdiction à l'égard de l'un s'étend aux autres associés.
+                </p>
+                <p>
+                    L'interdiction prévue à l'alinéa 2 du présent article s'applique également aux salariés de <br>
+                    la charge de commissaire de justice.
+                </p>
+            </article>
+            <!-- article 22-->
+            <article>
+                <h3 class="article">Article 22</h3>
+                <p>
+                    Tout titulaire d'une charge de commissaire de justice, avant d'entrer en fonction, et pour 
+                    être admis au serment professionnel comme indiqué à l'article 13 <strong>de présente loi</strong>, doit <br>
+                    justifier du versement à un comptable du Trésor, d'un cautionnement dont le montant est <br>
+                    déterminé par décret.
+                </p>
+                <p>
+                    Le cautionnement est affecté à la garantie des condamnations susceptibles d'être <br>
+                    prononcées contre le commissaire de justice à l'occasion des fautes de toute nature <br>
+                    commises dans l'exercice de ses fonctions.
+                </p>
+                <p>
+                    Lorsque le cautionnement est employé en tout ou partie, le commissaire de justice <br>
+                    dispose de six mois pour le reconstituer sous peine d'être considéré comme 
+                    démissionnaire et remplacé d'office.
+                </p>
+            </article>
+            <!-- article 23-->
+            <article>
+                <h3 class="article">Article 23</h3>
+                <p>
+                    Le commissaire de justice titulaire de charge est tenu d'assurer sa responsabilité <br>
+                    professionnelle sous peine d'être considéré comme démissionnaire et remplacé d'office.
+                </p>
+            </article>
+            <!-- article 24-->
+            <article>
+                <h3 class="article">Article 24</h3>
+                <p>
+                    Le commissaire de justice titulaire de charge est astreint à la tenue d'une comptabilité.
+                </p>
+            </article>
+            <!-- article 25-->
+            <article> 
+                <h3 class="article">Article 25</h3>
+                <p>
+                    Le commissaire de justice est tenu d'ouvrir un compte de dépôt dans une banque. Ce <br>
+                    compte est exclusivement affecté à la réception de tous les fonds et valeurs reçus à <br>
+                    l'occasion de l'exercice de ses fonctions.
+                </p>
+                <p>
+                    Ce compte fonctionne exclusivement sous la signature du commissaire de justice et, <br>
+                    le cas échéant, de ses clercs assermentés spécialement mandatés à cet effet.
+                </p>
+                <p>
+                    Il ne peut y avoir ni compensation ni fusion entre ce compte et tout autre compte ouvert <br>
+                    au nom du même titulaire.
+                </p>
+                <p>
+                    La banque où est ouvert ce compte adresse au Procureur général ou au Ministre de la <br>
+                    justice, sur leur demande, un relevé dudit compte.
+                </p>
+            </article>
+            <!-- article 26 -->
+            <article>
+                <h3 class="article">Article 26</h3>
+                <p>
+                    Le commissaire de Justice qui, sauf le cas de force majeure, n'a pas versé au compte 
+                    prévu à l'article précédent les fonds reçus à l'occasion de l'exercice de ses fonctions est 
+                    passible des peines prévues par les textes réprimant le détournement.
+                </p>
+                <p>
+                    Il est passible des mêmes peines s'il n'a pas versé aux créanciers ou consigné au Trésor 
+                    public dans les délais légaux les sommes encaissées pour le compte des créanciers.
+                </p>
+            </article>
+            
+            <!-- article 27-->
+            <article> 
+                <h3 class="article">Article 27</h3>
+                <p>
+                    Le commissaire de Justice a la police des ventes aux enchères.
+                </p>
+                <p>
+                    Il peut directement adresser toutes réquisitions à la force publique pour y maintenir l'ordre.
+                </p>
+            </article>
+            <!-- article 28-->
+            <article>
+                <h3 class="article">Article 28</h3>
+                <p>
+                    Le commissaire de Justice peut recevoir toute déclaration concernant les ventes auxquelles 
+                    il procède, recevoir et viser toutes oppositions, introduire tous recours auxquels ses opérations 
+                    peuvent donner lieu et citer à cet effet les parties intéressées devant les autorités compétentes.
+                </p>
+            </article>
+            
+            <!-- article 29-->
+            <article>
+            <h3 class="article">Article 29</h3>
+            <p>
+                Toute opposition, toute saisie-attribution formée entre les mains du commissaire de Justice et 
+                relative à ses fonctions, toute signification de jugement prononçant la validité desdites 
+                oppositions ou saisies-attributions sont sans effet, à moins que l'original desdites oppositions ou 
+                saisies-attributions ou significations de jugement n'ait été visé par le commissaire de Justice.
+            </p>
+            <p>
+                En cas d'absence ou de refus, il en est dressé procès-verbal par le commissaire de Justice 
+                intéressé qui est tenu de le faire viser par le représentant du ministère public.
+            </p>
+            </article>
+            <!-- article 30-->
+            <article> 
+                <h3 class="article">Article 30</h3>
+                <p>
+                    Le commissaire de Justice est responsable de la rédaction de ses actes, sauf lorsque l'acte a été 
+                    préparé par un autre officier ministériel, pour les indications matérielles qu'il n'a pas pu 
+                    lui-même vérifier.
+                </p>
+                <p>
+                    Le commissaire de Justice doit conserver les minutes des procès-verbaux de vente qu'il établit.
+                    Ces procès-verbaux font foi jusqu'à inscription de faux.
+                </p>
+            </article>
+            <!-- article 31-->
+            <article>
+                <h3 class="article">Article 31</h3>
+                <p>
+                    Les valeurs d’exploitation de la charge du commissaire de Justice sont insaisissables 
+                    comme participant au fonctionnement du service public.
+                </p>
+            </article>
+            <!-- article 32-->
+            <article> 
+                <h3 class="article">Article 32</h3>
+                <p>
+                    L'étude de commissaire de Justice est inviolable et tous les actes et pièces qu'elle 
+                    contient sont protégés par le secret professionnel.
+                </p>
+            </article>
+            <!-- article 33-->
+            <article>
+                <h3 class="article">Article 33</h3>
+                <p>
+                    Le commissaire de Justice, sauf en cas de flagrant délit, ne peut être ni poursuivi,ni arrêté,ni déféré pour infraction commise dans l'exercice ou à l'occasion de l'exercice de ses fonctions sans que le président de la Chambre nationale des commissaires de Justice ou son représentant n'ait été avisé par écrit et sans que l'intéressé n'ait été entendu au préalable par le procureur général de sa résidence.
+                </p>
+            </article>
+            <!-- article 34-->
+            <article> 
+                <h3 class="article">Article 34</h3>
+                <p>
+                    En cas d'absence ou d'empêchement provisoire, le commissaire de Justice peut être remplacé par un autre commissaire de Justice de son choix de la même résidence après information de la Chambre nationale des commissaires de Justice.
+                </p>
+                <p>
+                    A défaut, le commissaire de Justice remplaçant est désigné d’office par le ministre de la Justice sur proposition de la Chambre nationale des commissaires de Justice.
+                </p>
+            </article>
+            <!-- article 35-->
+            <article> 
+                <h3 class="article">Article 35</h3>
+                <p>
+                    En cas de décès, destitution, démission ou incapacité dûment constatée, le ministre de la Justice 
+                    désigne, sur proposition de la Chambre nationale des commissaires de Justice, un commissaire 
+                    de Justice chargé de la gestion et de la liquidation des affaires en cours dans un délai qui ne 
+                    saurait excéder une année.
+                </p>
+            </article>
+            <!-- CHAPITRE IV -->
+             <h1 class="section"> CHAPITRE IV - ORGANISATION ET DISCIPLINE</h1>
+            <!-- article 36-->
+            <article>
+                <h3 class="article">Article 36</h3>
+                <P>
+                    Il est institué une Chambre nationale des commissaires de Justice représentant la profession <br>
+                    auprès des pouvoirs publics. Elle donne son avis, chaque fois qu’elle en est requise, sur toutes 
+                    les questions professionnelles.
+                </P>
+                <P>
+                    La Chambre nationale est dotée de la personnalité morale. Elle a des pouvoirs disciplinaires.
+                </P>
+                <P>
+                Les modalités d'organisation et de fonctionnement de la Chambre nationale des commissaires de 
+                Justice sont fixées par décret. 
+                </P>
+            </article>
+            <!-- article 37-->
+            <article> 
+                <h3 class="article">Article 37</h3>
+                <p>
+                    Tout manquement aux devoirs et obligations imposés au commissaire de Justice titulaire de 
+                    charge peut être sanctionné par l'une des mesures disciplinaires suivantes: <br>
+                    1° l'avertissement; <br>
+                    2° le blâme; <br>
+                    3° la suspension à temps pour une durée ne pouvant exéder une année; <br>
+                    4° la destitution.
+                </p>
+                <p>
+                    Les deux premières sanctions sont prononcées par la Chambre nationale des commissaires de 
+                    Justice concurremment avec le procureur général compétent. La suspension et la destitution 
+                    relèvent de la compétence du ministre de la Justice.
+                </p>
+            </article>
+            <!-- article 38-->
+            <article> 
+                <h3 class="article">Article 38</h3>
+                <p>
+                    Aucune sanction disciplinaire ne peut être prononcée à l'encontre d'un commissaire de Justice 
+                    sans que ce dernier n'ait été au préalable entendu.
+                </p>
+                <p>
+                    Lorsqu'il est l'objet de poursuites disciplinaires, le commissaire de Justice peut se faire assister <br>
+                    par un autre commissaire de Justice ou toute personne de son choix. Il a accès à son dossier et 
+                    peut se faire communiquer copie de toute pièce qu'il contient.
+                </p>
+            </article>
+            <!-- article 39-->
+            <article> 
+                <h3 class="article">Article 39</h3>
+                <p>
+                    Le commissaire de Justice peut exercer contre les décisions prononçant les sanctions prévues à 
+                    l'article 37 de la présente loi, un recours pour excès de pouvoir devant le Conseil d'Etat, après un <br>
+                    recours administratif préalable devant le ministre de la Justice, suivant les forme et délai prévus 
+                    par la loi.
+                </p>
+                <p>
+                    Le recours n'est pas suspensif.
+                </p>
+            </article>
+            <!-- article 40-->
+            <article>
+                <h3 class="article">Article 40</h3>
+                <p>
+                    Le commissaire de Justice peut exercer sa profession, soit à titre individuel, soit au sein d’une société civile professionnelle.
+                </p>
+                <p>
+                    Les modalités de constitution et de fonctionnement de la société civile professionnelle de commissaire de Justice sont fixées par décret.
+                </p>
+            </article>
+            <!-- article 41-->
+            <article>
+                <h3 class="article">Article 41</h3>
+                <p>
+                    La formation professionnelle continue est obli­gatoire pour le commissaire de Justice.
+                </p>
+                <p>
+                    La formation est organisée par la Chambre nationale des commissaires de Justice en collaboration avec le ministère de la Justice, suivant les modalités définies par décret.
+                </p>
+            </article>
+            <!-- CHAPITRE V -->
+             <h1 class="section">CHAPITRE V - DISPOSITIONS DIVERSES, TRANSITOIRES ET FINALES</h1>
+            <!-- article 42-->
+            <article>
+                <h3 class="article">Article 42</h3>
+                <p>
+                    Toute référence dans les textes législatifs et réglementaires à l’huissier de Justice ou au commissaire-priseur désigne le commissaire de Justice.
+                </p>
+           </article>
+            <!-- article 43-->
+            <article>
+                <h3 class="article">Article 43(nouveau)</h3>
+                <p><em>[Loi n°2020-506 du 10 juin 2020]</em></p>
+                <p>
+                    Il est institué par décret, une commission paritaire chargée d’exercer les attributions de la Chambre nationale des commissaires de justice et de mettre en œuvre les modalités de la fusion des professions d’huissier de justice et de commissaire-priseur. Cette commission paritaire dispose du délai d’un an pour l’accomplissement de sa mission. Ce délai court à compter de l’adoption du décret fixant sa composition, son organisation et son fonctionnement.
+                </p>
+                <p>
+                    Afin d'assurer la mise à niveau mutuelle des ex-huissiers de justice et des ex-commissaires-priseurs et de garantir une harmonisation des pratiques professionnelles, la commission paritaire est tenue d’organiser, pendant la période transitoire, des formations théoriques et pratiques obligatoires portant sur les matières déterminées par décret.
+                </p>
+            </article>
+            <!-- article 44-->
+            <article>
+                <h3 class="article">Article 44 (nouveau)</h3>
+                <p><em>[Loi n°2020-506 du 10 juin 2020]</em></p>
+                <p>A compter de l'entrée en vigueur de la présente loi, les charges d'huissier de justice et de commissaire-priseur deviennent des charges de commissaire de justice.</p>
+                <p>Les professionnels en exercice deviennent commissaires de justice et en prennent le titre sans que leur nomination soit réitérée par arrêté du ministre de la Justice.</p>
+                <p>
+                    Toutefois, le droit d'accomplir effectivement l'ensemble des activités prévues à l'article 1 de la loi portant Statut des commissaires de justice par un ex-huissier de justice ou un ex-commissaire-priseur en exercice, sera soumis à la condition de justifier d’une attestation officielle de mise à niveau délivrée à l’issue des formations organisées ou approuvées par la commission paritaire.
+                </p>
+            </article>
+
+            <!-- article 45-->
+            <article>
+                <h3 class="article">Article 45</h3>
+                <p>
+                    La loi n° 97-514 du 4 septembre 1997 portant Statut des huissiers de Justice et la loi n° 83-787 du 2 août 1983 portant Statut des commissaires-priseurs, telle que modifiée et complétée par la loi n° 97-515 du 4 septembre 1997, restent applicables jusqu’à l’effectivité de la fusion des professions d’huissier de Justice et de commissaire-priseur.
+                </p>
+            </article>
+            <!-- article 46-->
+            <article>
+                <h3 class="article">Article 46</h3>
+                <p>
+                    La présente loi sera publiée au <em>Journal officiel</em> de la République de Côte d'Ivoire et exécutée comme loi de 
+                    l'Etat.
+                </p>
+            </article>
+            
+
+        </div>
+    </div>
+
+    <footer>
+            © 2025 A L' Étude MAÎTRE ATTIE GBASSE MARC — Tous droits réservés
+    </footer>
+    <button id="backToTop">▲</button>
+    <script>
+        const backToTopButton = document.getElementById("backToTop");
+
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 300) {
+                backToTopButton.style.display = "block";
+            } else {
+                backToTopButton.style.display = "none";
+            }
+        });
+
+        backToTopButton.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    </script>
+</body>
+</html>

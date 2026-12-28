@@ -1,0 +1,284 @@
+/* =============================== */
+/*       STYLES GÉNÉRAUX           */
+/* =============================== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7;
+}
+
+/* =============================== */
+/*             HEADER               */
+/* =============================== */
+header {
+    background-color: #1a2b49;
+    color: white;
+    padding: 20px;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;    /* centre verticalement logo + texte */
+    gap: 15px;              /* espace entre logo et texte */
+    flex-wrap: wrap;        /* permet texte sous logo sur mobile */
+}
+
+#logo {
+    width: 80px;
+    height: auto;
+}
+
+.header-text h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.header-text p {
+    margin: 5px 0 0;
+    font-size: 16px;
+}
+
+/* =============================== */
+/*           NAVIGATION            */
+/* =============================== */
+nav {
+    background-color: #142030;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+nav a:hover {
+    transform: scale(1.1);
+    text-decoration: underline;
+}
+
+/* =============================== */
+/*        CONTENU PRINCIPAL        */
+/* =============================== */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #1a2b49;
+}
+
+/* =============================== */
+/*          CARDS SERVICES          */
+/* =============================== */
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #eef1f6;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+/* =============================== */
+/*   WIDGET CHAT + RENDEZ-VOUS     */
+/* =============================== */
+#chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 999; font-family: Arial, sans-serif; }
+
+#chat-button {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    margin-left: auto; width: 60px; height: 60px; border-radius: 50%; border: none;
+    background: #1a2b49; color: white; font-size: 28px; cursor: pointer;
+    box-shadow: 0 0 10px rgba(0,0,0,0.25); transition: transform 0.2s ease;
+}
+#chat-button:hover { transform: scale(1.1); }
+#chat-badge {
+    position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box;
+    border-radius: 10px; background: #d93025; color: #fff; font-size: 12px; font-weight: bold; line-height: 20px; text-align: center;
+}
+
+#chat-panel {
+    display: flex; flex-direction: column; width: 360px; height: min(560px, calc(100vh - 110px));
+    margin-bottom: 12px; background: white; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+#chat-panel[hidden] { display: none; }
+#chat-header {
+    display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+    background: #1a2b49; color: white; padding: 12px 14px; font-weight: bold;
+}
+#chat-close { background: none; border: none; color: white; font-size: 26px; line-height: 1; cursor: pointer; padding: 0 4px; }
+
+#chat-panel .view { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 12px; box-sizing: border-box; overflow-y: auto; }
+#chat-panel .view[hidden] { display: none; }
+#chat-panel p { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
+#chat-panel label { font-size: 13px; font-weight: bold; color: #1a2b49; margin-top: 8px; }
+#chat-panel input[type=text], #chat-panel input[type=tel], #chat-panel textarea {
+    width: 100%; box-sizing: border-box; padding: 9px; margin-top: 4px; border: 1px solid #c5ccd8; border-radius: 6px; font: inherit; font-size: 14px;
+}
+#chat-panel textarea { resize: none; margin-top: 0; }
+
+.btn-primary {
+    margin-top: 10px; padding: 10px; width: 100%; border: none; border-radius: 6px; cursor: pointer;
+    background: #1a2b49; color: white; font-size: 14px; font-weight: bold;
+}
+.btn-primary:disabled { opacity: .6; cursor: default; }
+.btn-rdv {
+    margin: 8px 0 0; padding: 9px; border: 2px solid #1a2b49; border-radius: 6px; background: #fff;
+    color: #1a2b49; font-weight: bold; font-size: 14px; cursor: pointer;
+}
+.btn-rdv:hover { background: #eef1f6; }
+.link-btn { align-self: flex-start; background: none; border: none; color: #1a2b49; cursor: pointer; font-size: 13px; padding: 0 0 8px; text-decoration: underline; }
+.form-error { color: #b3261e; font-size: 13px !important; min-height: 0; margin: 6px 0 0 !important; }
+.form-error:empty { display: none; }
+.hint { color: #555; }
+
+/* Discussion */
+#msgs { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 2px 2px 8px; }
+.msg { max-width: 85%; padding: 8px 11px; border-radius: 12px; font-size: 14px; line-height: 1.35; white-space: pre-wrap; word-wrap: break-word; }
+.msg small { display: block; margin-top: 3px; font-size: 10px; opacity: .65; }
+.msg.client { align-self: flex-end; background: #1a2b49; color: #fff; border-bottom-right-radius: 3px; }
+.msg.staff { align-self: flex-start; background: #eef1f6; color: #222; border-bottom-left-radius: 3px; }
+.msg.system { align-self: center; max-width: 95%; background: #fff7e0; color: #5a4300; border: 1px solid #f0d98a; text-align: center; font-size: 13px; }
+#chat-form { margin-top: 8px; display: flex; flex-direction: column; flex-shrink: 0; }
+#chat-form .btn-primary { margin-top: 6px; }
+#appt-banner { flex-shrink: 0; margin-bottom: 8px; padding: 8px 10px; border-radius: 8px; font-size: 13px; background: #e8f3ff; border: 1px solid #b6d6f5; color: #0b3a66; }
+#appt-banner.confirmed { background: #e6f6ea; border-color: #a8d8b3; color: #14502a; }
+#appt-banner button { background: none; border: none; color: inherit; text-decoration: underline; cursor: pointer; padding: 0; font-size: 12px; margin-left: 4px; }
+
+/* Calendrier */
+#view-rdv h3 { margin: 0 0 4px; color: #1a2b49; font-size: 16px; }
+.cal-head, .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-head span { text-align: center; font-size: 11px; font-weight: bold; color: #777; padding: 2px 0; }
+.cal button, .cal .empty { height: 38px; border-radius: 6px; font-size: 14px; border: 1px solid transparent; position: relative; }
+.cal .empty { visibility: hidden; }
+.cal button { cursor: pointer; font-family: inherit; }
+.cal button small { display: block; font-size: 8px; line-height: 1; margin-top: 1px; }
+.cal button.open { background: #e6f6ea; border-color: #a8d8b3; color: #14502a; }
+.cal button.full { background: #fde8e6; border-color: #f2b8b3; color: #8c1d18; }
+.cal button.closed { background: #f1f1f1; color: #aaa; cursor: not-allowed; }
+.cal button.month-start { box-shadow: inset 0 3px 0 #1a2b49; }
+.cal button.selected { outline: 3px solid #1a2b49; outline-offset: 1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 10px 0 4px; font-size: 12px; color: #444; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.dot.open { background: #a8d8b3; } .dot.full { background: #f2b8b3; } .dot.closed { background: #ddd; }
+.rdv-info { margin-top: 8px; padding: 9px 10px; border-radius: 8px; background: #eef1f6; font-size: 13px; line-height: 1.4; }
+.rdv-info.warn { background: #fff7e0; border: 1px solid #f0d98a; }
+
+/* Mobile : plein écran */
+@media (max-width: 600px) {
+    #chat-widget.open { inset: 0; bottom: 0; right: 0; }
+    #chat-widget.open #chat-panel { width: 100%; height: 100%; margin: 0; border-radius: 0; }
+    #chat-widget.open #chat-button { display: none; }
+}
+
+/* =============================== */
+/*             FOOTER               */
+/* =============================== */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #1a2b49;
+    color: white;
+    margin-top: 40px;
+}
+
+/* =============================== */
+/*          RESPONSIVE              */
+/* =============================== */
+@media screen and (max-width: 600px) {
+    .header-content {
+        flex-direction: column; /* logo au-dessus du texte */
+        text-align: center;
+    }
+
+    #logo {
+        width: 60px;
+        margin-bottom: 10px;
+    }
+
+    .header-text h1 {
+        font-size: 20px;
+    }
+
+    .header-text p {
+        font-size: 14px;
+    }
+}
+
+/* =============================== */
+/*   MODE FOCUS PRO – CINÉMA       */
+/* =============================== */
+
+/* Overlay flouté */
+.page-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(6px);
+    z-index: 998;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Overlay visible */
+.page-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Card normale */
+.card {
+    transition:
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.3s ease;
+}
+
+/* Card en focus */
+.card.focused {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1.06);
+    z-index: 999;
+    width: min(92%, 420px);
+    box-shadow: 0 25px 70px rgba(0,0,0,0.4);
+}
+
+/* Animation plus rapide à la fermeture */
+.card.closing {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Désactivation sur mobile */
+@media (max-width: 768px) {
+    .card.focused {
+        position: static;
+        transform: none;
+        box-shadow: none;
+    }
+
+    .page-overlay {
+        display: none;
+    }
+}
+
+
